@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f7f9fc;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .form-container {
+        background-color: #ffffff;
+        padding: 30px 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        width: 400px;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333333;
+    }
+
+    form p {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #555555;
+    }
+
+    input[type="text"], input[type="number"] {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #cccccc;
+        border-radius: 5px;
+        font-size: 14px;
+        box-sizing: border-box;
+        transition: border 0.3s;
+    }
+
+    input[type="text"]:focus, input[type="number"]:focus {
+        border-color: #007BFF;
+        outline: none;
+    }
+
+    .error {
+        color: #d9534f;
+        font-size: 13px;
+        margin-top: 3px;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        padding: 12px;
+        background-color: #007BFF;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    input[type="submit"]:hover {
+        background-color: #0056b3;
+    }
+
+    .flash-message {
+        text-align: center;
+        color: #d9534f;
+        margin-bottom: 15px;
+        font-weight: bold;
+    }
+</style>
+
+<div class="form-container">
+    <h2>Enter Values</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/">
+        {{ form.hidden_tag() }}
+
+        <p>
+            {{ form.val1.label }}
+            {{ form.val1(size=32) }}
+            {% for error in form.val1.errors %}
+                <div class="error">{{ error }}</div>
+            {% endfor %}
+        </p>
+        <p>
+            {{ form.val2.label }}
+            {{ form.val2(size=32) }}
+            {% for error in form.val2.errors %}
+                <div class="error">{{ error }}</div>
+            {% endfor %}
+        </p>
+        <p>
+            {{ form.val3.label }}
+            {{ form.val3(size=32) }}
+            {% for error in form.val3.errors %}
+                <div class="error">{{ error }}</div>
+            {% endfor %}
+        </p>
+        <p>
+            {{ form.val4.label }}
+            {{ form.val4(size=32) }}
+            {% for error in form.val4.errors %}
+                <div class="error">{{ error }}</div>
+            {% endfor %}
+        </p>
+        <p>
+            {{ form.val5.label }}
+            {{ form.val5(size=32) }}
+            {% for error in form.val5.errors %}
+                <div class="error">{{ error }}</div>
+            {% endfor %}
+        </p>
+        <p>
+            {{ form.val6.label }}
+            {{ form.val6(size=32) }}
+            {% for error in form.val6.errors %}
+                <div class="error">{{ error }}</div>
+            {% endfor %}
+        </p>
+        <p>
+            {{ form.val7.label }}
+            {{ form.val7(size=32) }}
+            {% for error in form.val7.errors %}
+                <div class="error">{{ error }}</div>
+            {% endfor %}
+        </p>
+        <p>
+            {{ form.val8.label }}
+            {{ form.val8(size=32) }}
+            {% for error in form.val8.errors %}
+                <div class="error">{{ error }}</div>
+            {% endfor %}
+        </p>
+        <p>
+            {{ form.val9.label }}
+            {{ form.val9(size=32) }}
+            {% for error in form.val9.errors %}
+                <div class="error">{{ error }}</div>
+            {% endfor %}
+        </p>
+
+        <p>
+            {{ form.submit() }}
+        </p>
+    </form>
+</div>
+
+{% endblock %}

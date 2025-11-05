@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    /* Global Styles */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #e9ecef; /* Light, neutral background */
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #343a40;
+    }
+
+    /* Container for the Results */
+    .result-container {
+        background-color: #ffffff;
+        padding: 40px 50px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Soft shadow */
+        width: 100%;
+        max-width: 600px;
+        box-sizing: border-box;
+        text-align: left;
+    }
+
+    /* Input Value Headings (h3) */
+    h3 {
+        font-size: 1.15rem; /* Slightly larger text */
+        margin: 15px 0;
+        padding-bottom: 5px;
+        border-bottom: 1px dashed #ced4da; /* Subtle separator */
+        color: #495057;
+        font-weight: 400; /* Regular weight for readability */
+    }
+
+    /* Highlighting the Field Name and Value */
+    h3 strong {
+        font-weight: 600; /* Bold the field name */
+        color: #212529;
+        display: inline-block; /* Allows better control over spacing/alignment if needed */
+        min-width: 150px; /* Ensures alignment if field names vary in length */
+    }
+    
+    /* Style for the actual value (content inside {{valX}}) */
+    h3 span.value {
+        font-weight: 500;
+        color: #007bff; /* A distinct color for the input values */
+        margin-left: 10px;
+    }
+
+    /* Main Prediction Heading (h1) */
+    h1 {
+        text-align: center;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #17a2b8; /* A strong line above the result */
+        font-size: 2rem;
+        color: #17a2b8; /* Accent color for the final result */
+        font-weight: 600;
+    }
+    
+    /* Highlighting the Predicted Value */
+    h1 span.prediction {
+        color: #28a745; /* Green for a positive/final result */
+        font-size: 2.5rem;
+        display: block; /* Puts the prediction on a new line */
+        margin-top: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+</style>
+
+<div class="result-container">
+    {% set items = [
+        ('District_Name', val1),
+        ('Soil_color', val2),
+        ('Nitrogen', val3),
+        ('Phosphorus', val4),
+        ('Potassium', val5),
+        ('pH', val6),
+        ('Rainfall', val7),
+        ('Temperature', val8),
+        ('Crop',   val9)
+    ] %}
+
+    {% for name, value in items %}
+        <h3><strong>'{{ name }}'</strong> is : <span class="value">{{ value }}</span></h3>
+    {% endfor %}
+
+    <h1>
+        'Fertilizer' need will be :
+        <span class="prediction">{{ pred }}</span>
+    </h1>
+</div>
+
+{% endblock %}
